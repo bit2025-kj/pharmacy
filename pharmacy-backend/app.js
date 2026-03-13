@@ -13,8 +13,8 @@ app.use(helmet());
 
 app.use(cors({
     origin: [
-        process.env.FRONTEND_URL || 'http://192.168.132.101:3000',
-        process.env.MOBILE_URL || 'http://192.168.132.101:8080',
+        process.env.FRONTEND_URL || 'http://localhost:3000',
+        process.env.MOBILE_URL || 'http://localhost:5000',
     ],
     credentials: true,
     methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'],
