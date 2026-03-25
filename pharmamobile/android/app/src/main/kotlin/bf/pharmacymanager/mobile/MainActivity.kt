@@ -1,4 +1,4 @@
-package com.example.pharmamobile
+package bf.pharmacymanager.mobile
 
 import io.flutter.embedding.android.FlutterActivity
 

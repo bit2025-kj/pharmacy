@@ -17,7 +17,9 @@ class CommandeItem extends Equatable {
     final medicine = json['medicineId'];
     return CommandeItem(
       medicineId: medicine is Map ? (medicine['_id']?.toString() ?? '') : (medicine?.toString() ?? ''),
-      medicineNom: medicine is Map ? medicine['nom']?.toString() : null,
+      medicineNom: medicine is Map
+          ? medicine['nom']?.toString()
+          : json['nomMedicament']?.toString(),
       quantite: (json['quantite'] != null) ? (json['quantite'] as num).toInt() : 0,
       prixUnitaire: json['prixUnitaire'] != null ? (json['prixUnitaire'] as num).toDouble() : null,
     );
@@ -26,6 +28,7 @@ class CommandeItem extends Equatable {
   Map<String, dynamic> toJson() => {
         'medicineId': medicineId,
         'quantite': quantite,
+        if (prixUnitaire != null) 'prixUnitaire': prixUnitaire,
       };
 
   @override

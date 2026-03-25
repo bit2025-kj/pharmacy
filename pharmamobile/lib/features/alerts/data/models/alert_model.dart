@@ -3,6 +3,7 @@ import 'package:equatable/equatable.dart';
 class AlertModel extends Equatable {
   final String id;
   final String type;
+  final String? message;
   final String medicineId;
   final String? medicineNom;
   final dynamic valeur;
@@ -12,6 +13,7 @@ class AlertModel extends Equatable {
   const AlertModel({
     required this.id,
     required this.type,
+    this.message,
     required this.medicineId,
     this.medicineNom,
     this.valeur,
@@ -27,6 +29,7 @@ class AlertModel extends Equatable {
     return AlertModel(
       id: json['_id']?.toString() ?? json['id']?.toString() ?? '',
       type: json['type']?.toString() ?? '',
+      message: json['message']?.toString(),
       medicineId: medicine is Map ? (medicine['_id']?.toString() ?? '') : (medicine?.toString() ?? ''),
       medicineNom: medicine is Map ? medicine['nom']?.toString() : null,
       valeur: json['valeur'],
@@ -36,5 +39,5 @@ class AlertModel extends Equatable {
   }
 
   @override
-  List<Object?> get props => [id, type, medicineId, valeur, lu, createdAt];
+  List<Object?> get props => [id, type, message, medicineId, valeur, lu, createdAt];
 }

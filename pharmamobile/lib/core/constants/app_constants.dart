@@ -1,5 +1,9 @@
 class AppConstants {
-  static const String baseUrl = 'https://backend-pharma-7g0f.onrender.com/api';
+  // M6: Use --dart-define=API_BASE_URL=https://... to override per environment
+  static const String baseUrl = String.fromEnvironment(
+    'API_BASE_URL',
+    defaultValue: 'https://backend-pharma-7g0f.onrender.com/api',
+  );
   static const String accessTokenKey = 'access_token';
   static const String refreshTokenKey = 'refresh_token';
   static const String userRoleKey = 'user_role';
@@ -18,16 +22,16 @@ class AppConstants {
   ];
 
   // Dosage forms
+  // Must match backend Medicine.forme enum exactly
   static const List<String> medicineFormes = [
     'comprimé',
-    'sirop',
     'gélule',
+    'sirop',
     'injectable',
     'pommade',
     'suppositoire',
+    'sachet',
     'gouttes',
-    'patch',
-    'aérosol',
     'autre',
   ];
 }

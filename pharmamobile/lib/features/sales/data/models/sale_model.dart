@@ -19,7 +19,9 @@ class SaleItem extends Equatable {
     final medicine = json['medicineId'];
     return SaleItem(
       medicineId: medicine is Map ? (medicine['_id']?.toString() ?? '') : (medicine?.toString() ?? ''),
-      medicineNom: medicine is Map ? medicine['nom']?.toString() : null,
+      medicineNom: medicine is Map
+          ? medicine['nom']?.toString()
+          : json['nomMedicament']?.toString(),
       quantite: (json['quantite'] != null) ? (json['quantite'] as num).toInt() : 0,
       prixUnitaire: (json['prixUnitaire'] != null) ? (json['prixUnitaire'] as num).toDouble() : 0.0,
       sousTotal: (json['sousTotal'] != null) ? (json['sousTotal'] as num).toDouble() : 0.0,

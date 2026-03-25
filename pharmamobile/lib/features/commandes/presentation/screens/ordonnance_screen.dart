@@ -11,8 +11,8 @@ import '../../../../shared/widgets/common_widgets.dart';
 
 class _CartItem {
   final MedicineModel medicine;
-  int quantite;
-  _CartItem({required this.medicine, this.quantite = 1});
+  int quantite = 1;
+  _CartItem({required this.medicine});
   double get total => medicine.prixVente * quantite;
 }
 
