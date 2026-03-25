@@ -57,22 +57,28 @@ exports.addLot = async (req, res, next) => {
     } catch (err) { next(err); }
 };
 
-// PATCH /lots/:id  — Corriger quantité (admin, pharmacien — within 1h)
+// PATCH /lots/:id  — Corriger quantité ou toggler actif (admin, pharmacien)
 exports.updateLot = async (req, res, next) => {
     try {
         const lot = await Lot.findById(req.params.id);
         if (!lot) return res.status(404).json({ success: false, message: 'Lot introuvable' });
 
-        const now = new Date();
-        const diff = (now - lot.createdAt) / 1000 / 60; // minutes
-        if (diff > 60 && req.user.role !== 'admin') {
-            return res.status(403).json({ success: false, message: 'Correction possible uniquement dans l\'heure suivant la saisie' });
+        const { quantite, fournisseur, prixAchatLot, actif } = req.body;
+
+        // Time restriction only applies to quantity/price corrections, not status toggle
+        const isQuantityCorrection = quantite !== undefined || fournisseur !== undefined || prixAchatLot !== undefined;
+        if (isQuantityCorrection) {
+            const now = new Date();
+            const diff = (now - lot.createdAt) / 1000 / 60; // minutes
+            if (diff > 60 && req.user.role !== 'admin') {
+                return res.status(403).json({ success: false, message: 'Correction possible uniquement dans l\'heure suivant la saisie' });
+            }
         }
 
-        const { quantite, fournisseur, prixAchatLot } = req.body;
         if (quantite !== undefined) lot.quantite = parseInt(quantite);
         if (fournisseur !== undefined) lot.fournisseur = fournisseur;
         if (prixAchatLot !== undefined) lot.prixAchatLot = prixAchatLot;
+        if (actif !== undefined) lot.actif = Boolean(actif);
         await lot.save();
 
         await logActivity(req, 'CORRECTION_LOT', 'Lot', lot._id, { quantite });

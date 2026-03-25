@@ -5,7 +5,7 @@ const logger = require('./src/config/logger');
 const { startCronJobs } = require('./src/services/cronService');
 
 const PORT = process.env.PORT || 5000;
-const HOST = process.env.HOST || '0.0.0.0';
+const HOST = process.env.HOST || '192.168.100.201';
 
 // Connect to MongoDB then start server
 connectDB().then(() => {

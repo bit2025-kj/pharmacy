@@ -1,3 +1,4 @@
+require('dotenv').config();
 const express = require('express');
 const helmet = require('helmet');
 const cors = require('cors');
@@ -11,15 +12,17 @@ const app = express();
 // ─── Security Middleware ────────────────────────────────────────────────────
 app.use(helmet());
 
+const allowedOrigins = process.env.NODE_ENV === 'development'
+    ? (req, callback) => callback(null, true)
+    : [process.env.FRONTEND_URL, process.env.MOBILE_URL].filter(Boolean);
+
 app.use(cors({
-    origin: [
-        process.env.FRONTEND_URL || 'http://localhost:3000',
-        process.env.MOBILE_URL || 'http://localhost:5000',
-    ],
+    origin: allowedOrigins,
     credentials: true,
-    methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'],
+    methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
     allowedHeaders: ['Content-Type', 'Authorization'],
 }));
+app.options('*', cors());
 
 // Global rate limiter: 100 req/min per IP
 const globalLimiter = rateLimit({
